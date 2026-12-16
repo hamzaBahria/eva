@@ -1,0 +1,12 @@
+﻿node_modules
+dist
+.DS_Store
+*.log
+.vite
+.env
+.env.*
+.vercel
+_image_inventory.html
+.tmp_inv.py
+.tmp_inv2.py
+.vercel
