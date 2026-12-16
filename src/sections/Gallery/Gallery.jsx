@@ -2,21 +2,18 @@ import { useState, useEffect, useCallback } from 'react';
 import { X, ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import { motion, useReducedMotion, AnimatePresence } from 'framer-motion';
 import { useI18n } from '../../i18n/I18nContext';
-import { galleryImages, galleryCategories } from '../../data/gallery';
+import { galleryImages } from '../../data/gallery';
 import './Gallery.css';
 
 export default function Gallery() {
   const { t, tx, isAr } = useI18n();
   const reduce = useReducedMotion();
-  const [filter, setFilter] = useState('all');
   const [index, setIndex] = useState(null);
 
-  const filtered = filter === 'all' ? galleryImages : galleryImages.filter((g) => g.category === filter);
+  const filtered = galleryImages;
   const close = useCallback(() => setIndex(null), []);
   const prev = useCallback(() => setIndex((i) => (i === null ? null : (i - 1 + filtered.length) % filtered.length)), [filtered.length]);
   const next = useCallback(() => setIndex((i) => (i === null ? null : (i + 1) % filtered.length)), [filtered.length]);
-
-  useEffect(() => { setIndex(null); }, [filter]);
 
   useEffect(() => {
     if (index === null) return;
@@ -48,19 +45,6 @@ export default function Gallery() {
             <motion.h2 className="section-title" id="gallery-title" {...v(0.05)}>{t('gallery.title')}</motion.h2>
             <motion.p className="section-lead" {...v(0.1)}>{t('gallery.lead')}</motion.p>
           </div>
-          <motion.div className="gallery-filters" aria-label="Filters" {...v(0.12)}>
-            {galleryCategories.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                className={`filter-btn ${filter === cat.id ? 'active' : ''}`}
-                onClick={() => setFilter(cat.id)}
-                aria-pressed={filter === cat.id}
-              >
-                {tx(cat.label)}
-              </button>
-            ))}
-          </motion.div>
         </div>
 
         <motion.div className="gallery-grid" {...v(0.1)}>
