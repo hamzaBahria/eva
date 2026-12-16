@@ -18,7 +18,7 @@ export default function About() {
       <div className="container about-grid">
         <motion.div className="about-media" {...v(0)}>
           <div className="about-photo">
-            <img
+                        <img
               src="/assets/about/narjess-beaute-formation.jpg"
               alt={isAr ? '???? - ?????? ????????' : 'Narjess - Beaut? & Formation'}
               loading="lazy"

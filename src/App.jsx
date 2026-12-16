@@ -11,7 +11,7 @@ import Contact from './sections/Contact/Contact'
 export default function App() {
   return (
     <>
-      <a className="skip-link" href="#main">Aller au contenu / الانتقال إلى المحتوى</a>
+      <a className="skip-link" href="#main">Aller au contenu / ???????? ??? ???????</a>
       <Header />
       <main id="main">
         <Hero />
